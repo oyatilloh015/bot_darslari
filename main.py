@@ -1,5 +1,7 @@
 import asyncio, logging
 from aiogram import Bot, Dispatcher
+
+from BOT.keyboards import snov_tugma
 from config.settings import token
 
 
@@ -22,14 +24,12 @@ from handlers.chats import rt as chat
 # from handlers.photo import rt as photo
 # from handlers.forward import rt as forward
 # from handlers.reply import rt as reply
-
+from keyboards.snov_tugma import rt as snov_tugma
 dp = Dispatcher()
-
 async def main() :
-
     bot = Bot(token)
-
     dp.include_router(chat)
+    dp.include_router(snov_tugma)
     # dp.include_router(referal)
     # dp.include_router(aniqla)
     # dp.include_router(date)
