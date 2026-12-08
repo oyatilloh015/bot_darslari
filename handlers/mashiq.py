@@ -35,4 +35,20 @@ async def user_hand(msg: types.Message):
             else:
                 await msg.answer(n + "\nRasm mavjud emas")
     elif msg.chat_shared:
+        chat = msg.chat_shared
+        id = chat.chat_id
+        title = chat.title
+        username = chat.username
+        rasm = chat.photo[-1].file_id
+        n = f"nomi: {title}\n"
+        n += f"Username: @{username}\n"
+        n += f"ID: {id}\n"
+        await msg.answer_photo(photo=rasm, caption=n)
+        if chat.photo:
+            rasm = chat.photo[-1].file_id
+            await msg.answer_photo(photo=rasm, caption=n)
+        else:
+            await msg.answer(n + "\nRasm mavjud emas")
+            
+
 

@@ -38,8 +38,8 @@ def snov_tugma():
         text="gurpa",
         request_chat=KeyboardButtonRequestChat(
             request_id=4,
-            chat_is_channel=True,
-            request_name=True,
+            chat_is_channel=False,
+            request_title=True,
             request_username=True,
             request_photo=True,
         )

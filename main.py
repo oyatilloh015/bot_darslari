@@ -24,10 +24,15 @@ from handlers.chats import rt as chat
 # from handlers.forward import rt as forward
 # from handlers.reply import rt as reply
 from handlers.mashiq import rt as mashiq
+from handlers.test import rt as test
+from handlers.tolov import rt as tolov
+from handlers.test_inline import rt as belgi_inline
 dp = Dispatcher()
 async def main() :
     bot = Bot(token)
-    # dp.include_router(chat)
+    dp.include_router(belgi_inline)
+    dp.include_router(tolov)
+    dp.include_router(test)
     dp.include_router(mashiq)
     # dp.include_router(referal)
     # dp.include_router(aniqla)
